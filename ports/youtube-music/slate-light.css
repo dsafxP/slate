@@ -180,14 +180,91 @@ ytmusic-miniplayer {
 }
 .ytmusicPlayerControlsControlButton button {
   color: var(--cust-text) !important;
+  --iron-icon-fill-color: var(--cust-text) !important;
 }
 .ytmusicPlayerControlsPlayPauseButton button {
   background-color: var(--cust-purple) !important;
   color: var(--cust-bg) !important;
+  --iron-icon-fill-color: var(--cust-bg) !important;
 }
 .ytMusicMiniPlayerMuteButton button,
-.ytMusicMiniPlayerMenuButton button {
+.ytMusicMiniPlayerMenuButton button,
+/* Stable small-viewport miniplayer (ytMusicSmallViewportMiniplayer* hosts):
+   plain text buttons, NOT pills — same flat treatment as the bar rule. */
+.ytMusicSmallViewportMiniplayerPlayPauseButton button,
+.ytMusicSmallViewportMiniplayerNextButton button,
+.ytMusicSmallViewportMiniplayerPreviousButton button {
   color: var(--cust-text) !important;
+}
+/* Old (mweb modernization) player bar: transport buttons inherit #fff via
+   `color: inherit` -> bar[is-mweb-player-bar-modernization-enabled]
+   { color: var(--ytmusic-text-primary) }. Pin the theme vars at the bar
+   so reshuffling on resize can't drop them, and cap with direct icon
+   color/fill on every known transport control. */
+.ytmusic-player-bar {
+  --ytmusic-text-primary: var(--cust-text) !important;
+  --ytmusic-icon-inactive: var(--cust-text) !important;
+  --ytmusic-player-bar-ink-color: var(--cust-text) !important;
+  --paper-icon-button_-_color: var(--cust-text) !important;
+  --iron-icon-fill-color: var(--cust-text) !important;
+  color: var(--cust-text) !important;
+}
+#player-bar-background.ytmusic-app-layout {
+  background: var(--cust-nav-bg) !important;
+}
+.ytmusic-player-bar button,
+.ytmusic-player-bar yt-icon,
+.ytmusic-player-bar .yt-icon-shape,
+.ytmusic-player-bar .play-pause-button,
+.ytmusic-player-bar .next-button,
+.ytmusic-player-bar .previous-button,
+.ytmusic-player-bar .rewind-button,
+.ytmusic-player-bar .fast-forward-button,
+.ytmusic-player-bar .volume,
+.ytmusic-player-bar .expand-volume,
+.ytmusic-player-bar .shuffle,
+.ytmusic-player-bar .expand-shuffle,
+.ytmusic-player-bar .repeat,
+.ytmusic-player-bar .expand-button,
+.ytmusic-player-bar .toggle-player-page-button,
+.ytmusic-player-bar .exit-fullscreen-button,
+.ytmusic-player-bar .playback-rate-dropdown-trigger,
+.ytmusic-player-bar yt-icon-button.next-button,
+/* Standalone hosts (small/mini player): outside any player-bar scope,
+   and yt-icon-button isn't a <button>, so keep them unscoped. */
+yt-icon-button.play-pause-button,
+yt-icon-button.next-button {
+  color: var(--cust-text) !important;
+  fill: var(--cust-text) !important;
+  --iron-icon-fill-color: var(--cust-text) !important;
+}
+/* The big circular Play on the EXPANDED player page only (the
+   .play-pause-button-wrapper inside ytmusic-player-controls — NOT the
+   miniplayer pill, NOT the slim-bar icon-button). The expanded page has a
+   dark-tinted backdrop, so it gets the accent disc; the slim bars keep the
+   flat rule above. Morphing between layouts swaps these hosts, so scope
+   each exactly. */
+ytmusic-player-page .play-pause-button-wrapper yt-icon-button.play-pause-button {
+  background-color: var(--cust-purple) !important;
+  border-radius: 50% !important;
+  color: var(--cust-bg) !important;
+  fill: var(--cust-bg) !important;
+  --iron-icon-fill-color: var(--cust-bg) !important;
+}
+ytmusic-player-page .play-pause-button-wrapper yt-icon-button.play-pause-button button#button {
+  background-color: transparent !important;
+  color: var(--cust-bg) !important;
+  fill: var(--cust-bg) !important;
+  --iron-icon-fill-color: var(--cust-bg) !important;
+}
+ytmusic-player-page .play-pause-button-wrapper yt-icon-button.play-pause-button yt-icon {
+  color: inherit !important;
+  fill: currentcolor !important;
+}
+/* Next on the expanded page: plain icon, no disc (matches its siblings). */
+ytmusic-player-page .play-pause-button-wrapper ~ * yt-icon-button.next-button,
+ytmusic-player-controls yt-icon-button.next-button {
+  background: none !important;
 }
 segmented-like-dislike-button-view-model {
   color: var(--cust-text) !important;
